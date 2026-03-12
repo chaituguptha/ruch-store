@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RUCH Store - Premium Streetwear</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="loginPage" class="login-container">
+    <div class="login-box">
+        <h2>🔐 RUCH Admin Login</h2>
+        <input type="email" id="emailInput" placeholder="Email" value="">
+        <input type="password" id="passwordInput" placeholder="Password" value="">
+        <button onclick="adminLogin()">Login</button>
+        <div class="error-message" id="errorMessage"></div>
+    </div>
+</div>
+
+<div id="mainPage" class="hidden">
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>🛍️ RUCH STORE</h1>
+            </div>
+            <div class="nav-links">
+                <a href="#home" onclick="scrollToSection('home')">Home</a>
+                <a href="#products" onclick="scrollToSection('products')">Products</a>
+                <a href="#about" onclick="scrollToSection('about')">About</a>
+                <a href="#contact" onclick="scrollToSection('contact')">Contact</a>
+                <button class="admin-btn" onclick="goToAdmin()">Admin Panel</button>
+            </div>
+        </div>
+    </nav>
+
+    <header id="home" class="banner">
+        <h1>RUCH STREETWEAR</h1>
+        <p>Premium Street Fashion for Everyone</p>
+        <button class="cta-btn" onclick="scrollToSection('products')">Shop Now</button>
+    </header>
+
+    <section id="products" class="products-section">
+        <h2>Our Collection</h2>
+        <div class="products" id="productsContainer">
+            <!-- Products will be loaded here -->
+        </div>
+    </section>
+
+    <section id="about" class="about-section">
+        <h2>About RUCH</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <h3>Welcome to RUCH Store</h3>
+                <p>We bring you the finest quality streetwear that combines style, comfort, and authenticity. Each piece in our collection is carefully selected to ensure you get premium fashion at affordable prices.</p>
+                <p>Our mission is to make premium streetwear accessible to everyone who wants to express their unique style.</p>
+            </div>
+            <div class="about-features">
+                <div class="feature">
+                    <h4>✨ Premium Quality</h4>
+                    <p>High-quality materials and craftsmanship</p>
+                </div>
+                <div class="feature">
+                    <h4>🚚 Fast Delivery</h4>
+                    <p>Quick and reliable shipping across India</p>
+                </div>
+                <div class="feature">
+                    <h4>💯 Authentic</h4>
+                    <p>100% authentic streetwear products</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <h2>Get In Touch</h2>
+        <div class="contact-info">
+            <div class="contact-item">
+                <h3>📞 Phone</h3>
+                <p><a href="tel:9640944890">9640944890</a></p>
+            </div>
+            <div class="contact-item">
+                <h3>📧 Email</h3>
+                <p><a href="mailto:chaitanyaguptha38@gmail.com">chaitanyaguptha38@gmail.com</a></p>
+            </div>
+            <div class="contact-item">
+                <h3>💬 WhatsApp</h3>
+                <p><a href="https://wa.me/919640944890" target="_blank">Chat with us</a></p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 RUCH Store | Premium Streetwear</p>
+        <p>Contact: 9640944890 | Email: chaitanyaguptha38@gmail.com</p>
+        <p>Built with ❤️</p>
+    </footer>
+</div>
+
+<div id="adminPage" class="hidden">
+    <div class="admin-nav">
+        <div class="admin-nav-content">
+            <h2>RUCH Admin Dashboard</h2>
+            <button class="logout-btn" onclick="adminLogout()">Logout</button>
+        </div>
+    </div>
+
+    <div class="admin-container">
+        <div class="success-message" id="successMessage">✓ Product added successfully!</div>
+
+        <div class="add-product-form">
+            <h2>➕ Add New Product</h2>
+            <div class="form-group">
+                <label>Product Name:</label>
+                <input type="text" id="productName" placeholder="e.g., RUCH Classic T-Shirt">
+            </div>
+            <div class="form-group">
+                <label>Price (₹):</label>
+                <input type="number" id="productPrice" placeholder="e.g., 999">
+            </div>
+            <div class="form-group">
+                <label>Product Description:</label>
+                <textarea id="productDesc" placeholder="Describe your product..."></textarea>
+            </div>
+            <div class="form-group">
+                <label>Image URL:</label>
+                <input type="text" id="productImage" placeholder="https://example.com/image.jpg">
+            </div>
+            <button class="add-btn" onclick="addProduct()">Add Product</button>
+        </div>
+
+        <h2>📦 Your Products</h2>
+        <div class="admin-products" id="adminProductsContainer">
+            <!-- Admin products will be loaded here -->
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
